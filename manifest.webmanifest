@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "HIGH CYBER",
+  "short_name": "HIGH CYBER",
+  "description": "Private defensive link inspection app",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#05070b",
+  "theme_color": "#05070b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

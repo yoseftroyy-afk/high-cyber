@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070b">
+<meta name="description" content="HIGH CYBER — فاحص روابط دفاعي">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>HIGH CYBER</title>
+<style>
+:root{color-scheme:dark;--bg:#05070b;--panel:rgba(255,255,255,.055);--panel2:rgba(255,255,255,.035);--stroke:rgba(220,235,255,.13);--white:#f4f7fc;--muted:#9ba9bd;--blue:#6caeff;--blue2:#9bc9ff;--cyan:#8ddcff;--green:#5be0b2;--amber:#ffd27c;--red:#ff7888}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(53,126,220,.2),transparent 48%),radial-gradient(ellipse at 100% 45%,rgba(42,105,180,.07),transparent 40%),#05070b;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(130,180,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(130,180,255,.045) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+.wrap{width:min(100%,760px);margin:auto;padding:calc(20px + env(safe-area-inset-top)) 17px calc(34px + env(safe-area-inset-bottom));position:relative}
+header{display:flex;align-items:center;gap:12px;margin:5px 0 32px}.mark{height:48px;width:48px;border-radius:16px;display:grid;place-items:center;border:1px solid rgba(125,180,255,.35);background:linear-gradient(145deg,rgba(100,160,255,.18),rgba(255,255,255,.035));box-shadow:0 0 28px rgba(62,140,255,.12),inset 0 1px rgba(255,255,255,.16);color:#a8d0ff;font-size:25px}.wordmark{font-weight:900;letter-spacing:2.4px;font-size:17px}.tagline{font-size:10px;letter-spacing:2px;color:#91a4bd;margin-top:3px}.live{margin-right:auto;font-size:10px;color:#a9caff;border:1px solid rgba(110,170,255,.25);border-radius:30px;padding:7px 10px;background:rgba(70,130,220,.08)}
+.hero{text-align:center;padding:10px 0 22px}.orb{width:94px;height:94px;margin:0 auto 20px;border-radius:30px;display:grid;place-items:center;font-size:43px;color:#b7d9ff;border:1px solid rgba(140,190,255,.3);background:linear-gradient(145deg,rgba(96,158,255,.19),rgba(255,255,255,.025));box-shadow:0 0 60px rgba(50,130,255,.16),inset 0 1px rgba(255,255,255,.18);animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0);box-shadow:0 0 38px rgba(50,130,255,.12),inset 0 1px rgba(255,255,255,.18)}50%{transform:translateY(-5px);box-shadow:0 0 58px rgba(50,130,255,.22),inset 0 1px rgba(255,255,255,.2)}}
+h1{font-size:clamp(27px,7vw,38px);margin:0;letter-spacing:1px}h1 span{color:#9bc8ff;text-shadow:0 0 24px rgba(91,158,255,.3)}.intro{max-width:480px;margin:12px auto 0;color:var(--muted);font-size:13px;line-height:1.9}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:1px solid var(--stroke);border-radius:23px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 18px 55px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.08);padding:19px;margin-top:15px}
+.label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:750;margin-bottom:12px}.label i{font-style:normal;color:#a5ceff}
+.entry{display:flex;gap:9px}.entry input{width:100%;min-width:0;background:rgba(0,0,0,.36);border:1px solid rgba(175,205,245,.19);border-radius:14px;padding:15px 13px;color:white;font-size:14px;outline:none;direction:ltr;text-align:left;transition:.25s}.entry input:focus{border-color:rgba(111,174,255,.7);box-shadow:0 0 0 3px rgba(85,151,255,.1)}button{font:inherit;cursor:pointer}.scan{white-space:nowrap;border:1px solid rgba(155,200,255,.3);border-radius:14px;padding:0 18px;color:#06101e;font-weight:850;background:linear-gradient(135deg,#c3e0ff,#6daeff);box-shadow:0 5px 22px rgba(75,145,255,.18);transition:transform .2s,filter .2s}.scan:active{transform:scale(.97);filter:brightness(1.08)}.hint{color:#8192a9;font-size:11px;line-height:1.7;margin-top:10px}
+#result{display:none}.resulttop{display:flex;align-items:center;justify-content:space-between;gap:12px}.tiny{font-size:10px;color:var(--muted);letter-spacing:1px}.score{font-size:39px;font-weight:900;letter-spacing:-1px;margin-top:2px}.status{padding:8px 12px;border-radius:30px;font-size:11px;font-weight:800}.good{color:var(--green);background:rgba(49,190,145,.12);border:1px solid rgba(49,190,145,.2)}.warn{color:var(--amber);background:rgba(240,178,65,.1);border:1px solid rgba(240,178,65,.2)}.bad{color:var(--red);background:rgba(255,90,110,.1);border:1px solid rgba(255,90,110,.2)}.summary{color:#b7c4d5;font-size:12px;line-height:1.8;margin:10px 0 15px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{background:rgba(0,0,0,.22);border:1px solid rgba(180,210,255,.09);padding:12px;border-radius:14px;min-width:0}.stat b{display:block;font-size:13px;overflow-wrap:anywhere}.stat small{display:block;color:#8798ae;font-size:10px;margin-top:5px}
+h2{font-size:14px;margin:20px 0 7px}.finding{padding:12px 0;border-bottom:1px solid rgba(180,210,255,.1)}.finding:last-child{border:0}.finding b{font-size:12px}.finding p{font-size:11px;color:#9baabe;line-height:1.7;margin:5px 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.action{flex:1;min-width:130px;text-align:center;text-decoration:none;color:#cfe3ff;background:rgba(95,150,225,.1);border:1px solid rgba(115,170,245,.22);border-radius:12px;padding:11px 8px;font-size:11px;font-weight:700}
+.note{margin-top:13px;padding:12px;border-radius:12px;background:rgba(255,194,90,.07);border:1px solid rgba(255,194,90,.16);color:#d8c69e;font-size:10px;line-height:1.8}
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.feature{padding:13px;border:1px solid rgba(190,215,255,.09);border-radius:14px;background:rgba(0,0,0,.16)}.feature b{font-size:12px;display:block}.feature span{font-size:10px;color:#91a0b4;line-height:1.7;display:block;margin-top:4px}
+footer{text-align:center;color:#62738a;font-size:10px;line-height:1.8;padding:25px 10px 5px}
+.install{display:none;text-align:center;margin-top:14px}.install button{background:rgba(105,165,255,.12);border:1px solid rgba(120,180,255,.25);border-radius:12px;color:#c9e2ff;padding:11px 18px}
+@media(max-width:430px){.entry{flex-direction:column}.scan{padding:14px}.glass{padding:16px}.live{font-size:9px}.features{gap:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head>
+<body><main class="wrap">
+<header><div class="mark">⌁</div><div><div class="wordmark">HIGH CYBER</div><div class="tagline">ADVANCED LINK INSPECTION</div></div><div class="live">● SYSTEM READY</div></header>
+<section class="hero"><div class="orb">⬡</div><h1>Stay sharp.<br><span>Stay secure.</span></h1><p class="intro">افحص الرابط قبل فتحه. تحليل دفاعي لمؤشرات الخطر والتصيّد، بواجهة هادئة وسريعة.</p></section>
+<section class="glass">
+<div class="label"><i>01</i> أدخل الرابط المراد فحصه</div>
+<div class="entry"><input id="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com"><button class="scan" id="scan">ابدأ الفحص ↗</button></div>
+<div class="hint">الفحص الأولي يتم على جهازك. لا يتم فتح الرابط أو تشغيل أي ملف.</div>
+</section>
+<section id="result" class="glass" aria-live="polite">
+<div class="resulttop"><div><div class="tiny">LOCAL RISK INDICATOR</div><div class="score" id="score">—/100</div></div><div id="status" class="status warn">بانتظار الفحص</div></div>
+<p class="summary" id="summary"></p>
+<div class="stats"><div class="stat"><b id="host">—</b><small>النطاق</small></div><div class="stat"><b id="proto">—</b><small>الاتصال</small></div><div class="stat"><b id="len">—</b><small>طول الرابط</small></div><div class="stat"><b id="count">—</b><small>المؤشرات</small></div></div>
+<h2>تفاصيل الفحص</h2><div id="findings"></div>
+<div class="actions"><a id="vt" class="action" target="_blank" rel="noopener noreferrer">VirusTotal ↗</a><a id="us" class="action" target="_blank" rel="noopener noreferrer">urlscan.io ↗</a><button id="copy" class="action">نسخ التقرير</button></div>
+<div class="note">تنبيه: هذا تحليل مؤشرات محلي وليس حكمًا نهائيًا. عند فتح خدمات خارجية قد تتم مشاركة الرابط معها؛ لا ترسل روابط خاصة أو تحتوي على رموز دخول.</div>
+</section>
+<section class="glass"><div class="label"><i>02</i> قدرات HIGH CYBER</div><div class="features">
+<div class="feature"><b>◈ تحليل النطاق</b><span>فحص اسم المضيف والبنية والعناوين الرقمية.</span></div>
+<div class="feature"><b>◈ مؤشرات التصيّد</b><span>رصد أنماط شائعة في روابط انتحال الهوية.</span></div>
+<div class="feature"><b>◈ فحص الترميز</b><span>مراجعة الروابط الطويلة والمعاملات المرمّزة.</span></div>
+<div class="feature"><b>◈ تقرير واضح</b><span>عرض المؤشرات وتقييم مبدئي قابل للنسخ.</span></div>
+</div></section>
+<div class="install" id="install"><button id="installBtn">＋ تثبيت HIGH CYBER على الهاتف</button></div>
+<footer>HIGH CYBER · PRIVATE DEFENSIVE TOOL<br>لا يمكن لأي فحص محلي ضمان اكتشاف كل الروابط أو الملفات الضارة.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);let report='',installPrompt=null;
+const shorteners=['bit.ly','tinyurl.com','t.co','is.gd','cutt.ly','rb.gy','ow.ly','buff.ly','shorturl.at','rebrand.ly'];
+const terms=['login','verify','verification','secure','account','update','password','wallet','signin','confirm','bonus','gift','free','restore','support','bank'];
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function runScan(){
+ const raw=el('url').value.trim();el('result').style.display='block';
+ if(!raw){el('summary').textContent='أدخل رابطًا أولًا.';return}
+ let u;try{if(!/^https?:\/\//i.test(raw))throw Error('ابدأ الرابط بـ https:// أو http://');u=new URL(raw);if(!u.hostname||!u.hostname.includes('.'))throw Error('اسم النطاق غير مكتمل');}catch(e){el('status').className='status bad';el('status').textContent='رابط غير صالح';el('score').textContent='—/100';el('summary').textContent=e.message;el('findings').innerHTML='';return}
+ let risk=0,items=[];const add=(level,title,desc,pts)=>{items.push({level,title,desc});risk+=pts};const host=u.hostname.toLowerCase(),all=(u.hostname+u.pathname+u.search).toLowerCase();
+ if(u.username||u.password)add('bad','بيانات اعتماد داخل الرابط','وجود اسم مستخدم أو كلمة مرور قبل النطاق قد يخفي الوجهة الحقيقية.',30);
+ if(raw.length>180)add('warn','رابط طويل','قد يصعب تمييز الوجهة والمعاملات في الروابط الطويلة.',10);
+ if(raw.length>500)add('bad','رابط شديد الطول','الطول وحده لا يثبت الضرر لكنه يستحق التدقيق.',10);
+ if(u.protocol!=='https:')add('warn','الاتصال ليس HTTPS','الاتصال غير مشفر أثناء النقل؛ هذا لا يثبت أن الموقع ضار.',15);
+ if(/^(\d{1,3}\.){3}\d{1,3}$/.test(host))add('bad','عنوان IP مباشر','تحقق من سبب استخدام عنوان رقمي بدل اسم نطاق معروف.',20);
+ if(host.includes('xn--'))add('warn','نطاق دولي مرمّز','قد يُستخدم تشابه الحروف لانتحال أسماء نطاقات.',15);
+ if(host.split('.').length>=5)add('warn','نطاقات فرعية كثيرة','تحقق من النطاق المسجل الفعلي، لا من الكلمات الظاهرة فقط.',10);
+ if(shorteners.includes(host))add('warn','رابط مختصر','الوجهة النهائية مخفية في الرابط المختصر.',18);
+ if(['.zip','.mov','.click','.top','.work','.country','.gq','.tk','.ml','.cf'].some(t=>host.endsWith(t)))add('warn','امتداد يحتاج تحققًا','الامتداد ليس دليلًا قاطعًا، لكنه يستحق مراجعة السمعة.',10);
+ if(u.port&&!['80','443'].includes(u.port))add('warn','منفذ غير معتاد','المنفذ المستخدم: '+u.port,12);
+ if(raw.includes('@'))add('bad','رمز @ في الرابط','قد يجعل النص السابق يبدو كأنه الموقع بينما الوجهة الفعلية بعده.',20);
+ const found=terms.filter(t=>all.includes(t));if(found.length)add('warn','كلمات مرتبطة بصفحات الدخول','عُثر على: '+found.slice(0,5).join('، '),Math.min(18,6+found.length*3));
+ const enc=(raw.match(/%[0-9a-f]{2}/gi)||[]).length;if(enc>=8)add('warn','ترميز كثيف','الترميز الكثيف يجعل قراءة الرابط أصعب.',10);
+ if((raw.match(/\./g)||[]).length>8)add('warn','نقاط كثيرة في الرابط','افحص حدود النطاق المسجل بدقة.',8);
+ if(!items.length)add('good','لم تظهر مؤشرات شائعة','هذا لا يؤكد سلامة الرابط؛ قد تكون التهديدات داخل الصفحة أو عبر التحويلات.',0);
+ risk=Math.min(100,risk);let score=100-risk,status,cls,summary;
+ if(risk>=50){status='خطورة مرتفعة';cls='bad';summary='ظهرت عدة مؤشرات. لا تفتح الرابط ولا تدخل بياناتك قبل التحقق من مصدر مستقل.'}
+ else if(risk>=20){status='يحتاج حذرًا';cls='warn';summary='توجد مؤشرات تستحق المراجعة. تحقق من اسم النطاق والجهة المرسلة.'}
+ else{status='مؤشرات قليلة';cls='good';summary='لم تظهر مؤشرات كثيرة في الفحص المحلي، لكن لا يمكن تأكيد سلامة الرابط.'}
+ el('score').textContent=score+'/100';el('status').className='status '+cls;el('status').textContent=status;el('summary').textContent=summary;
+ el('host').textContent=host;el('proto').textContent=u.protocol.toUpperCase().replace(':','');el('len').textContent=raw.length+' حرف';el('count').textContent=items.length;
+ el('findings').innerHTML=items.map(x=>`<div class="finding"><b>${x.level==='bad'?'🔴':x.level==='warn'?'🟠':'🟢'} ${esc(x.title)}</b><p>${esc(x.desc)}</p></div>`).join('');
+ el('vt').href='https://www.virustotal.com/gui/search/'+encodeURIComponent(raw);el('us').href='https://urlscan.io/search/#'+encodeURIComponent(raw);
+ report=`HIGH CYBER REPORT\nURL: ${raw}\nDomain: ${host}\nLocal heuristic score: ${score}/100 — NOT a malware verdict\nStatus: ${status}\n`+items.map(x=>'- '+x.title+': '+x.desc).join('\n')+'\nLocal heuristic only; verify with reputable security services.';
+}
+el('scan').addEventListener('click',runScan);el('url').addEventListener('keydown',e=>{if(e.key==='Enter')runScan()});
+el('copy').addEventListener('click',async()=>{if(!report)return;try{await navigator.clipboard.writeText(report);el('copy').textContent='تم النسخ ✓'}catch(e){el('copy').textContent='تعذر النسخ'}});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;el('install').style.display='block'});
+el('installBtn').addEventListener('click',async()=>{if(!installPrompt){alert('من قائمة Chrome اختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;el('install').style.display='none'});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
